@@ -1,17 +1,16 @@
-
 from models.manager import ModelManager
 
+
 manager = ModelManager()
-
-manager.start_session(
-    provider="local",
-    model="Qwen3.5-9B",
-    mode="fast",
-)
-
-answer = manager.generate(
-    "Giải thích ngắn gọn định luật Newton thứ nhất."
-)
-
-print("\nAURORA:")
-print(answer)
+try:
+    manager.start_session(
+        provider="local",
+        model="Qwen3.5-9B Q4_K_M",
+        mode="fast",
+    )
+    manager.new_conversation()
+    answer = manager.generate("Giải thích ngắn gọn định luật Newton thứ nhất.")
+    print("\nAURORA:")
+    print(answer)
+finally:
+    manager.stop_session()
